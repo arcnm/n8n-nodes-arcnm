@@ -6,7 +6,7 @@ ARCNM turns a CAD file into an itemised manufacturing cost. This node calls the 
 
 ## Installation
 
-In n8n, open Settings, then Community nodes, and install `n8n-nodes-arcnm`.
+In n8n, open Settings, then Community nodes, and install `n8n-nodes-arcnm`. The node is verified by n8n.
 
 ## Operations
 
@@ -39,7 +39,7 @@ The node sends the key in the `X-API-Key` header.
 
 Put the CAD file in a binary property. The default property name is `data`. Set the part number, and set the file name when the binary item does not already include one, for example `bracket.step`.
 
-Upload and Quote and Quote send an `Idempotency-Key`. Leave the field empty and a retry of that same n8n execution reuses the key. Set your own key when a later run must replay the same request. The same key and the same body replay a quote for 24 hours. A CAD upload over 1 MB keeps a short lock instead of that replay, so poll Get if the reply does not come back.
+Upload and Quote and Quote send an `Idempotency-Key`. Leave the field empty and a retry of that same n8n execution reuses the key. Set your own key when a later run must replay the same request. The same key and the same body replay a quote for 24 hours, at any size, CAD uploads included. While the first request is still running, a retry answers `409` (`idempotency_in_flight`): wait briefly and retry.
 
 A finished calculation cannot be cancelled. The node returns the API error and stops, unless you turn on Continue On Fail.
 
@@ -53,6 +53,14 @@ Tested on n8n 2.42.7.
 * [n8n community nodes](https://docs.n8n.io/integrations/community-nodes/installation/)
 
 ## Version history
+
+### 0.1.2
+
+The codex file names the node by its full name, `n8n-nodes-arcnm.arcnm`, as n8n's Creator Portal requires. This is the version n8n verified. No change to what the node does.
+
+### 0.1.1
+
+Published from GitHub Actions with npm provenance. No change to what the node does.
 
 ### 0.1.0
 
