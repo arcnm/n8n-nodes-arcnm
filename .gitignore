@@ -4,5 +4,4 @@ node_modules
 *.tsbuildinfo
 .agents/
 .vscode/
-AGENTS.md
 CLAUDE.md
